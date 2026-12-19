@@ -1,7 +1,7 @@
 {
   "name": "openml-datasets",
-  "title": "OpenML Datasets",
-  "description": "A curated collection of tabular machine learning datasets sourced from OpenML.",
+  "title": "OpenML Benchmark Datasets: 89 Classic Machine-Learning Tables as CSV",
+  "description": "Most of the classic tables used to benchmark machine-learning methods are small: 61 of these 89 have fewer than 5,000 rows, and only three pass 100,000. From iris (150 rows) and adult (49,000) to airlines (539,000), 1.5 million rows in all, each as CSV and ARFF with its own README, taken from the OpenML repository. The index file lists every table with its rows and columns.",
   "profile": "data-package",
   "homepage": "https://www.openml.org/",
   "licenses": [
@@ -19,6 +19,37 @@
     }
   ],
   "resources": [
+    {
+      "name": "index",
+      "path": "data/index.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "title": "Index of the 89 tables: rows, columns and size",
+      "schema": {
+        "fields": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "rows",
+            "type": "integer"
+          },
+          {
+            "name": "columns",
+            "type": "integer"
+          },
+          {
+            "name": "bytes",
+            "type": "integer"
+          },
+          {
+            "name": "path",
+            "type": "string"
+          }
+        ]
+      }
+    },
     {
       "name": "abalone",
       "path": "data/abalone/abalone.csv",
@@ -643,5 +674,80 @@
       "profile": "tabular-data-resource"
     }
   ],
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "views": [
+    {
+      "name": "size-bands",
+      "title": "Most of the 89 OpenML benchmark tables are small: 61 have fewer than 5,000 rows",
+      "description": "Number of tables in the collection by number of rows. The largest are airlines (539,000 rows), Click_prediction_small (399,000) and IMDB.drama (121,000); the smallest is lung-cancer (32).",
+      "resources": [
+        "index"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 220,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.rows)",
+            "as": "n"
+          },
+          {
+            "calculate": "datum.n < 1000 ? 'Under 1,000 rows' : datum.n < 10000 ? '1,000 to 9,999' : datum.n < 100000 ? '10,000 to 99,999' : '100,000 or more'",
+            "as": "band"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "tables"
+              }
+            ],
+            "groupby": [
+              "band"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "band",
+            "type": "nominal",
+            "sort": [
+              "Under 1,000 rows",
+              "1,000 to 9,999",
+              "10,000 to 99,999",
+              "100,000 or more"
+            ],
+            "axis": {
+              "title": null,
+              "labelLimit": 200
+            }
+          },
+          "x": {
+            "field": "tables",
+            "type": "quantitative",
+            "axis": {
+              "title": "Number of tables",
+              "tickMinStep": 1,
+              "format": "d"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "band",
+              "title": "Rows"
+            },
+            {
+              "field": "tables",
+              "title": "Tables"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
