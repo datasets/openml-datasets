@@ -22,7 +22,7 @@ credit-g,1000,21,151964,data/credit-g/credit-g.csv
 diabetes,768,9,33806,data/diabetes/diabetes.csv
 eeg-eye-state,14980,15,1681113,data/eeg-eye-state/eeg-eye-state.csv
 electricity,45312,9,3091689,data/electricity/electricity.csv
-fbis.wc,2463,2001,2509557,data/fbis.wc/fbis.wc.csv
+fbis.wc,2463,2001,9896199,data/fbis.wc/fbis.wc.csv
 first-order-theorem-proving,6118,52,2679548,data/first-order-theorem-proving/first-order-theorem-proving.csv
 gas-drift,13910,129,17279533,data/gas-drift/gas-drift.csv
 gina_agnostic,3468,971,8525145,data/gina_agnostic/gina_agnostic.csv
@@ -32,7 +32,7 @@ haberman,306,4,3225,data/haberman/haberman.csv
 heart-statlog,270,14,11442,data/heart-statlog/heart-statlog.csv
 hill-valley,1212,101,836620,data/hill-valley/hill-valley.csv
 ilpd,583,11,23241,data/ilpd/ilpd.csv
-IMDB.drama,120919,1002,14230911,data/IMDB.drama/IMDB.drama.csv
+IMDB.drama,120919,2,15208422,data/IMDB.drama/IMDB.drama.csv
 ionosphere,351,35,76609,data/ionosphere/ionosphere.csv
 iris,150,5,4602,data/iris/iris.csv
 isolet,7797,618,31465662,data/isolet/isolet.csv

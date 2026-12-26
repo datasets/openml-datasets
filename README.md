@@ -15,6 +15,8 @@ This is a frozen collection; the tables are the versions OpenML served when it w
     - a dataset-level `datapackage.json`
     - a dataset-level `README.md`
 
+Two tables are mostly zeros, and OpenML stores only the other values. In `fbis.wc.csv` the zeros are written out. Written out, `IMDB.drama` would be over 200 MB, so `IMDB.drama.csv` has two columns: `Drama` (1 or 0) and `words`, the words that occur, separated by spaces. The ARFF files keep OpenML's form. Before December 2026 these two CSV files couldn't be read as tables.
+
 ## Structure
 
 ```text
